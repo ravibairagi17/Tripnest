@@ -1,7 +1,10 @@
 {
   
    "engines": {
+  
+     
    "node": "v22.22.3"
+  
    },
   
    "name": "finalproject",
@@ -57,9 +60,6 @@
   
      
    "method-override": "^3.0.0",
-  
-     
-   "mongodb": "^7.3.0",
   
      
    "mongoose": "^9.7.0",
