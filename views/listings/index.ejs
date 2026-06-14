@@ -1,0 +1,172 @@
+<% layout('/layouts/boilerplate') -%>
+<style>
+ #filters {
+  display: flex;
+  overflow-x: auto;
+  gap: 2rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 1rem;
+}
+
+#filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter {
+  text-decoration: none;
+  color: black;
+  text-align: center;
+  min-width: 80px;
+  opacity: 0.7;
+  transition: 0.3s;
+}
+
+.filter i {
+  font-size: 1.3rem;
+}
+
+.filter p {
+  margin-top: 5px;
+  font-size: 0.85rem;
+}
+
+.filter:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.tax-toggle{
+    border: 1px solid #ddd;
+    border-radius: 1rem;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.d-none{
+    display: none;
+}
+</style>
+
+<div id="filters">
+
+  <a href="/listings" class="filter">
+    <i class="fa-solid fa-border-all"></i>
+    <p>All</p>
+  </a>
+
+  <a href="/listings/filter/Trending" class="filter">
+    <i class="fa-solid fa-fire"></i>
+    <p>Trending</p>
+  </a>
+
+  <a href="/listings/filter/Rooms" class="filter">
+    <i class="fa-solid fa-bed"></i>
+    <p>Rooms</p>
+  </a>
+
+  <a href="/listings/filter/Mountains" class="filter">
+    <i class="fa-solid fa-mountain"></i>
+    <p>Mountains</p>
+  </a>
+
+  <a href="/listings/filter/Beach" class="filter">
+    <i class="fa-solid fa-umbrella-beach"></i>
+    <p>Beach</p>
+  </a>
+
+  <a href="/listings/filter/Camping" class="filter">
+    <i class="fa-solid fa-tree"></i>
+    <p>Camping</p>
+  </a>
+
+  <a href="/listings/filter/Lake" class="filter">
+    <i class="fa-solid fa-water"></i>
+    <p>Lake</p>
+  </a>
+
+  <a href="/listings/filter/City" class="filter">
+    <i class="fa-solid fa-city"></i>
+    <p>City</p>
+  </a>
+
+  <a href="/listings/filter/Luxury" class="filter">
+    <i class="fa-solid fa-crown"></i>
+    <p>Luxury</p>
+  </a>
+
+  <a href="/listings/filter/Villas" class="filter">
+    <i class="fa-solid fa-house"></i>
+    <p>Villas</p>
+  </a>
+
+  <a href="/listings/filter/Pools" class="filter">
+    <i class="fa-solid fa-person-swimming"></i>
+    <p>Pools</p>
+  </a>
+
+</div>
+<div class="tax-toggle">
+
+    <label class="form-check-label">
+        Display total before taxes
+    </label>
+
+    <input
+        class="form-check-input"
+        type="checkbox"
+        id="taxSwitch"
+    >
+
+</div>
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 align-items-stretch mt-2">
+  <% for(let listing of allListings) { %>
+    
+    <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+    <div class="col">
+      <div class="card h-100 listing-card">
+        <img src="<%= listing.image.url %>" class="card-img-top" alt="listing-image" style="height: 20rem;">
+        <div class="card-body">
+          <p class="card-text">
+  <b><%= listing.title %></b><br />
+
+  <span class="price">
+    ₹ <%= (listing.price || 0).toLocaleString("en-IN") %>
+  </span>
+
+  <span class="price-with-tax d-none">
+    ₹ <%= Math.round((listing.price || 0) * 1.18).toLocaleString("en-IN") %>
+  </span>
+
+  / night
+</p>
+        </div>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+<script>
+
+const taxSwitch = document.getElementById("taxSwitch");
+
+taxSwitch.addEventListener("change", () => {
+
+    let prices = document.querySelectorAll(".price");
+    let pricesWithTax = document.querySelectorAll(".price-with-tax");
+
+    prices.forEach(price => {
+        price.classList.toggle("d-none");
+    });
+
+    pricesWithTax.forEach(price => {
+        price.classList.toggle("d-none");
+    });
+
+});
+
+</script>
+

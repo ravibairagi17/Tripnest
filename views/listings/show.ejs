@@ -1,0 +1,267 @@
+<% layout('/layouts/boilerplate') -%>
+   <div class="row mt-4">
+      <div class="col-8 offset-2">
+<h3 class="show-title"><%= listing.title %></h3>
+        <% if(bookings.length > 0){ %>
+<span class="badge bg-success fs-6 mb-3">
+    ✓ <%= bookings.length %> Trip(s) Booked
+</span>
+<% } %>
+<div class="card listing-card">
+    <img src="<%= listing.image.url %> " class="card-img-top show-image " alt="listing image">
+    <div class="d-flex justify-content-between mt-3">
+    <span class="badge bg-primary">
+        📍 <%= listing.location %>,      <%= listing.country %>
+
+    </span>
+
+    <span class="badge bg-danger">
+        ₹ <%= listing.price.toLocaleString("en-IN") %>/night
+    </span>
+</div>
+   <div class="card-body">
+    <p class="card-text">
+      <i>Owned By <%= listing.owner.username %></i>
+      <br>
+      <%= listing.description %>
+      <br>
+    </p>
+   
+   </div>
+  </div>  
+  
+    <br>
+     <% if(currUser && currUser.toString() === listing.owner._id.toString()) {%>
+     <div class="btns">
+     <a href="/listings/<%= listing._id %>/edit" 
+      class="btn btn-dark col-2 offset-2">Edit</a>
+       <br /><br /> &nbsp; &nbsp; &nbsp; 
+    <form method="POST" action="/listings/<%=listing._id%>?_method=DELETE">
+      <button class="btn btn-danger ">Delete</button>
+    </form>
+        <hr>
+
+     </div>
+
+     <% } %>
+
+    <hr>
+<% if(currUser){ %>
+
+<% if(bookings.length > 0){ %>
+
+<div class="mb-3">
+    <h6 class="text-success fw-bold">
+    ✈️ Upcoming Trip
+</h6>
+    <div class="row">
+        <% bookings.forEach(booking => { %>
+
+            <div class="col-md-6 mb-3">
+                <div class="card border-success h-100 shadow-sm">
+                    <div class="card-body">
+
+                        <h6 class="card-title text-success">
+                            Trip Details
+                        </h6>
+
+                        <p class="card-text">
+                            <strong>Check In:</strong>
+                            <%= booking.checkIn.toDateString() %>
+                            <br>
+
+                            <strong>Check Out:</strong>
+                            <%= booking.checkOut.toDateString() %>
+                            <br>
+
+                            <strong>Guests:</strong>
+                            <%= booking.guests %>
+                        </p>
+
+                        <form
+                            method="POST"
+                            action="/bookings/<%= booking._id %>?_method=DELETE">
+
+                            <button
+                                class="btn btn-outline-danger btn-sm">
+                                Cancel Booking
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+        <% }) %>
+    </div>
+</div>
+<% } %>
+
+<div class="card booking-card p-4 mb-4">
+    <h5>
+        ₹ <%= listing.price.toLocaleString("en-IN") %> / night
+    </h5>
+
+    <form action="/bookings/<%= listing._id %>" method="POST">
+
+        <label>Check In</label>
+        <input
+            type="date"
+            id="checkIn"
+            name="checkIn"
+            class="form-control"
+            required>
+
+        <br>
+
+        <label>Check Out</label>
+        <input
+            type="date"
+            id="checkOut"
+            name="checkOut"
+            class="form-control"
+            required>
+
+        <br>
+
+        <label>Guests</label>
+        <select
+            name="guests"
+            class="form-select">
+
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5">5 Guests</option>
+
+        </select>
+
+        <br>
+
+        <button class="btn btn-danger w-100">
+            Reserve
+        </button>
+
+    </form>
+
+</div>
+
+<% } %>
+<script>
+document.querySelector("form").addEventListener("submit", function(e) {
+
+    const checkIn =
+        new Date(document.getElementById("checkIn").value);
+
+    const checkOut =
+        new Date(document.getElementById("checkOut").value);
+
+    if (checkOut <= checkIn) {
+        e.preventDefault();
+        alert("Check-Out date must be after Check-In date!");
+    }
+});
+</script>
+
+
+<% if(currUser) {%>
+<div class="reviews-section col-10 offset-1">
+  <h4 class="mb-3">Reviews:</h4>
+
+  <!-- Review Form -->
+  <form action="/listings/<%= listing._id %>/reviews"
+        method="POST"
+        novalidate
+        class="needs-validation mb-4">
+
+    <div class="mb-3">
+    <label for="rating" class="form-label">Rating:</label>
+    <fieldset class="starability-slot">
+  <input
+   type="radio"
+    id="no-rate"
+    class="input-no-rate"
+     name="review[rating]" 
+     value="1" 
+     checked 
+     aria-label="No rating." />
+  <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+  <label for="first-rate1" title="Terrible">1 star</label>
+  <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+  <label for="first-rate2" title="Not good">2 stars</label>
+  <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+  <label for="first-rate3" title="Average">3 stars</label>
+  <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+  <label for="first-rate4" title="Very good">4 stars</label>
+  <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+  <label for="first-rate5" title="Amazing">5 stars</label>
+</fieldset>
+</div>
+
+    <div class="mb-3">
+      <label for="comment" class="form-label">Add a comment:</label>
+      <textarea id="comment"
+                name="review[comment]"
+                cols="30" rows="4"
+                class="form-control" required></textarea>
+      <div class="invalid-feedback">
+        Please add some comments for review.
+      </div>
+    </div>
+
+    <button class="btn btn-outline-dark">Submit Review</button>
+  </form>
+     <% } %>
+
+
+  <!-- All Reviews -->
+   <% if(listing.reviews.length>0) { %>
+  <div class="row g-3 mb-3">
+      <h5 class="mb-3">All Reviews:</h5>
+    <% for(let review of listing.reviews){ %>
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h6 class="fw-bold">👤<%= review.author.username %></h6>
+            <p class="starability-result card-text" data-rating="<%= review.rating %>"></p>
+            <p class="card-text"><%= review.comment %></p>
+            <p class="card-text text-warning">
+            </p>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <form method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+              <button class="btn btn-sm btn-danger">Delete Review</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    <% } %>
+  </div>
+      <% } %>
+</div>
+ </div>
+
+      <hr>
+
+        
+<div class="mt-4 map-container">
+    <h4>Where you'll be</h4>
+
+  <p class="text-muted">
+    <%= listing.location %>, <%= listing.country %>
+  </p>
+
+  <iframe
+    width="100%"
+    height="400"
+    style="border:0; border-radius:10px;"
+    loading="lazy"
+    src="https://maps.google.com/maps?q=<%= listing.location %>,<%= listing.country %>&z=14&output=embed">
+  </iframe>
+</div>
+<br><br>
+     </div>
+     
+    </div>

@@ -1,0 +1,47 @@
+<% layout('/layouts/boilerplate') -%>
+<h2 class="mb-4 fw-bold">✈️ My Trips</h2>
+
+<div class="row">
+
+<% bookings.forEach(booking => { %>
+
+<div class="col-md-6 col-lg-4 mb-4">
+
+    <div class="card trip-card h-100 shadow-sm">
+
+        <div class="position-relative">
+
+            <img src="<%= booking.listing.image.url %>"
+                 class="card-img-top trip-img">
+
+            <span class="trip-badge">
+                <%= booking.guests %> Guest(s)
+            </span>
+
+        </div>
+
+        <div class="card-body">
+
+            <h5 class="fw-bold">
+                <%= booking.listing.title %>
+            </h5>
+
+            <p class="text-muted mb-2">
+                📍 <%= booking.listing.location %>,
+                <%= booking.listing.country %>
+            </p>
+
+            <div class="trip-dates">
+                <p>📅 <strong>In:</strong> <%= booking.checkIn.toDateString() %></p>
+                <p>📅 <strong>Out:</strong> <%= booking.checkOut.toDateString() %></p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<% }) %>
+
+</div>
