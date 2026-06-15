@@ -1,45 +1,36 @@
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+<nav class="navbar navbar-expand-md navbar-light bg-white border-bottom sticky-top">
+  <!-- LEFT: brand + toggle -->
+  <a class="navbar-brand" href="/listings">
+    <i class="fa-regular fa-compass"></i> TripNest
+  </a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <!-- COLLAPSE CONTENT -->
   <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
 
-  <!-- LEFT: brand -->
-  <div class="navbar-nav">
-    <a class="navbar-brand" href="/listings">
-      <i class="fa-regular fa-compass"></i> TripNest
-    </a>
-  </div>
+    <!-- CENTER: search -->
+    <div class="mx-auto">
+      <form class="search-bar" action="/listings/search">
+        <input type="search" name="q" placeholder="Search destinations" class="search-input">
+        <button class="search-btn">🔍</button>
+      </form>
+    </div>
 
-  <!-- CENTER: search -->
-  <div class="mx-auto">
-    <form class="search-bar" action="/listings/search">
+    <!-- RIGHT: menu -->
+   <div class="navbar-nav ms-auto align-items-center flex-wrap">
+  <a class="nav-link" href="/bookings">My Trips</a>
+  <a class="nav-link" href="/listings/new">Become a Host</a>
 
-      <input
-        type="search"
-        name="q"
-        placeholder="Search destinations"
-        class="search-input"
-      >
-
-      <button class="search-btn">
-        🔍
-      </button>
-
-    </form>
-  </div>
-
-  <!-- RIGHT: menu -->
-  <div class="navbar-nav ms-auto align-items-center">
-
-   <a class="nav-link" href="/bookings">My Trips</a>
-    <a class="nav-link" href="/listings/new">Become a Host</a>
-
-    <% if(!currUser) { %>
-      <a class="nav-link" href="/register"><b>Sign Up</b></a>
-      <a class="nav-link" href="/login"><b>Login</b></a>
-    <% } else { %>
-      <a class="nav-link" href="/logout"><b>Logout</b></a>
-    <% } %>
-
-  </div>
-
+  <% if(!currUser) { %>
+    <a class="nav-link" href="/register"><b>Sign Up</b></a>
+    <a class="nav-link" href="/login"><b>Login</b></a>
+  <% } else { %>
+    <a class="nav-link" href="/logout"><b>Logout</b></a>
+  <% } %>
 </div>
+
+
+  </div>
 </nav>
