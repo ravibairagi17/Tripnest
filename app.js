@@ -18,6 +18,7 @@ const userRouter = require("./routes/user");
 const listingRouter = require("./routes/listing"); 
 const reviewRouter = require("./routes/review"); 
 const bookingRouter = require("./routes/booking");
+const chatbotRouter = require("./routes/chatbot");
 
 const dbUrl = process.env.ATLASDB_URL;
 main()
@@ -25,7 +26,8 @@ main()
 
 })
 .catch((err) => {
-	console.log(err);
+	console.error('MongoDB connection error:', err.message);
+	console.log('Server running without database connection. Some features may not work.');
 });
 
 async function main() {
@@ -34,6 +36,7 @@ async function main() {
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride('_method'));
 app.engine('ejs', ejsMate);
@@ -75,6 +78,7 @@ app.use("/listings",listingRouter);
 app.use("/listings/:id/reviews",reviewRouter);
 app.use("/", userRouter);
 app.use("/bookings", bookingRouter);
+app.use("/api/chatbot", chatbotRouter);
 
 // catch-all route
 app.use((req, res, next) => {

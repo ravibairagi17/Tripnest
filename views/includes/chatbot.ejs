@@ -1,0 +1,49 @@
+<!-- Chatbot Widget -->
+<div id="chatbot-widget">
+  <!-- Floating Chat Button -->
+  <button id="chatbot-toggle" class="chatbot-toggle-btn" aria-label="Open chat">
+    <i class="fas fa-comments"></i>
+    <span class="chatbot-badge">1</span>
+  </button>
+
+  <!-- Chat Window -->
+  <div id="chatbot-window" class="chatbot-window">
+    <!-- Chat Header -->
+    <div class="chatbot-header">
+      <div class="chatbot-header-content">
+        <div class="chatbot-avatar">
+          <i class="fas fa-robot"></i>
+        </div>
+        <div class="chatbot-title">
+          <h4>TripNest Assistant</h4>
+          <span class="chatbot-status">Online</span>
+        </div>
+      </div>
+      <button id="chatbot-close" class="chatbot-close-btn" aria-label="Close chat">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Chat Messages -->
+    <div id="chatbot-messages" class="chatbot-messages">
+      <!-- Messages will be dynamically added here -->
+    </div>
+
+    <!-- Chat Input -->
+    <div class="chatbot-input-area">
+      <form id="chatbot-form" class="chatbot-form">
+        <input 
+          type="text" 
+          id="chatbot-input" 
+          class="chatbot-input" 
+          placeholder="Type your message..." 
+          autocomplete="off"
+          aria-label="Type your message"
+        >
+        <button type="submit" class="chatbot-send-btn" aria-label="Send message">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

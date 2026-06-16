@@ -98,10 +98,16 @@
 </div>
 <% } %>
 
+<!-- booking card -->
 <div class="card booking-card p-4 mb-4">
     <h5>
-        ₹ <%= listing.price.toLocaleString("en-IN") %> / night
-    </h5>
+    ₹ <%= listing.price.toLocaleString("en-IN") %> / night
+</h5>
+
+<div class="alert alert-info mt-2">
+    Nights: <span id="totalNights">0</span><br>
+    Total Price: ₹<span id="totalPrice">0</span>
+</div>
 
     <form action="/bookings/<%= listing._id %>" method="POST">
 
@@ -230,11 +236,20 @@ document.querySelector("form").addEventListener("submit", function(e) {
             <p class="card-text text-warning">
             </p>
           </div>
-          <div class="card-footer bg-transparent border-0">
-            <form method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
-              <button class="btn btn-sm btn-danger">Delete Review</button>
-            </form>
-          </div>
+         <% if (
+    currUser &&
+    review.author &&
+    String(currUser) === String(review.author._id)
+) { %>
+
+<div class="card-footer bg-transparent border-0">
+    <form method="POST"
+          action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+        <button class="btn btn-sm btn-danger">Delete Review</button>
+    </form>
+</div>
+
+<% } %>
         </div>
       </div>
     <% } %>
@@ -265,3 +280,37 @@ document.querySelector("form").addEventListener("submit", function(e) {
      </div>
      
     </div>
+
+
+    <script>
+const checkIn = document.getElementById("checkIn");
+const checkOut = document.getElementById("checkOut");
+
+const totalNights = document.getElementById("totalNights");
+const totalPrice = document.getElementById("totalPrice");
+
+const pricePerNight = <%= listing.price %>;
+
+function calculatePrice() {
+
+    if (!checkIn.value || !checkOut.value) return;
+
+    const start = new Date(checkIn.value);
+    const end = new Date(checkOut.value);
+
+    const diffTime = end - start;
+    const nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    if (nights <= 0) {
+        totalNights.innerText = 0;
+        totalPrice.innerText = 0;
+        return;
+    }
+
+    totalNights.innerText = nights;
+    totalPrice.innerText = (nights * pricePerNight).toLocaleString("en-IN");
+}
+
+checkIn.addEventListener("change", calculatePrice);
+checkOut.addEventListener("change", calculatePrice);
+</script>
