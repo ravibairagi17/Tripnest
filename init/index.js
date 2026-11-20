@@ -1,9 +1,16 @@
 const mongoose = require('mongoose');
 const initData = require('./data.js');
+require("dotenv").config();
+const path = require("path");
+
+require("dotenv").config({
+  path: path.resolve(__dirname, "../.env"),
+});
 
 const listing = require('../models/listing.js');
+console.log("ATLASDB_URL =", process.env.ATLASDB_URL);
 
-const MONGO_URL = 'mongodb://127.0.0.1:27017/tripnestDB';
+const MONGO_URL = process.env.ATLASDB_URL;
 
 
 
@@ -20,12 +27,11 @@ const initDB = async () => {
 };
 
 main()
-.then(() => {
-	console.log('Connected to MongoDB');
+  .then(async () => {
+    console.log("Connected to MongoDB");
+    await initDB();
+  })
+  .catch((err) => {
+    console.log(err);
+  });
 
-})
-.catch((err) => {
-	console.log(err); 
-});
-
-initDB();
